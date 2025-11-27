@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="en">
+<head></head>
+<body>
+<section class="my-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md mx-auto">
+        <h2>Upload Image Example</h2>
+        <p th:text="${message}" th:if="${message}" class="alert alert-primary"></p>
+        <div>
+          <form th:action="@{/}" method="post" enctype="multipart/form-data">
+            <div>
+              <label>Select file</label> <input type="file" name="file" accept="image/*" required/>
+            </div>
+            <div>
+              <label>Output format</label> <select name="format">
+              <option value="bmp">BMP</option>
+              <option value="gif">GIF</option>
+              <option value="heic">HEIC</option>
+              <option value="jpeg">JPEG</option>
+              <option value="jp2">JPEG2000</option>
+              <option value="png">PNG</option>
+              <option value="tiff">TIFF</option>
+              <option value="webp">WEBP</option>
+            </select>
+            </div>
+            <div>
+              <label> Store Image</label> <input type="checkbox" name="store" value=true/>
+            </div>
+            <button type="submit">Convert</button>
+          </form>
+        </div>
+      </div>
+      <!-- Show all the stored files available to download -->
+      <div class="row">
+        <ul>
+          <li th:each="file : ${files}">
+            <a th:href="${file}" th:text="${file}"/>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
