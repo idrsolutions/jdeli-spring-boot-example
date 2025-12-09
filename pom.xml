@@ -8,7 +8,7 @@
 		<version>3.5.7</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.example</groupId>
+	<groupId>com.idrsolutions</groupId>
 	<artifactId>JDeliSpringBootExample</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>JDeliSpringBootExample</name>
@@ -29,7 +29,7 @@
 		<dependency>
 			<groupId>com.idrsolutions</groupId>
 			<artifactId>jdeli</artifactId>
-			<version>1.0</version>
+			<version>2025.11</version>
 		</dependency>
 	</dependencies>
 
@@ -41,5 +41,26 @@
 			</plugin>
 		</plugins>
 	</build>
-
+	<url>https://www.idrsolutions.com</url>
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+	<developers>
+		<developer>
+			<id>IDR</id>
+			<name>IDR</name>
+			<organization>IDR</organization>
+			<organizationUrl>https://www.idrsolutions.com</organizationUrl>
+		</developer>
+	</developers>
+	<scm>
+		<connection>scm:git:https://github.com/idrsolutions/jdeli-spring-boot-example.git</connection>
+		<developerConnection>scm:git:ssh://github.com/idrsolutions/jdeli-spring-boot-example.git</developerConnection>
+		<tag>HEAD</tag>
+		<url>https://github.com/idrsolutions/jdeli-spring-boot-example</url>
+	</scm>
 </project>

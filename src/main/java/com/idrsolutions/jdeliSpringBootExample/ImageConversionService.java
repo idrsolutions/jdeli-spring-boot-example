@@ -23,14 +23,19 @@ import org.springframework.stereotype.Service;
 /**
  * Image Conversion Service
  * <p>
- * A basic class that takes in a image byte array to convert to the given format
+ * A basic class that takes in an image byte array to convert to the given format
  * Here you can add more JDeli image processing and manipulation
  */
 @Service
 public class ImageConversionService {
 
-    public static byte[] convert (byte[] inputBytes, String format) {
-        try {
+    /**
+     * Handles the conversion of the image
+     * @param inputBytes byte array of image data
+     * @param format image format to convert to
+     * @return byte array of converted image
+     */
+    public byte[] convert (byte[] inputBytes, String format) throws Exception {
 
             // Convert the file with JDeli, make sure JDeli is on the classpath
             BufferedImage img = JDeli.read(inputBytes);
@@ -42,8 +47,5 @@ public class ImageConversionService {
 
 
             return JDeli.write(img, format);
-        } catch (Exception e) {
-            throw new RuntimeException(e.getMessage());
-        }
     }
 }

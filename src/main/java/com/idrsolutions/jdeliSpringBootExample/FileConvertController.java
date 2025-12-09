@@ -35,7 +35,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -48,12 +47,23 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class FileConvertController {
 
     private final FileStorageService storageService;
+    private final ImageConversionService imageConversionService;
 
+    /**
+     * @param storageService storage system to store the image files
+     * @param ics Image conversion service to convert the image
+     */
     @Autowired
-    public FileConvertController (FileStorageService storageService) {
+    public FileConvertController (FileStorageService storageService, ImageConversionService ics) {
         this.storageService = storageService;
+        imageConversionService = ics;
     }
 
+    /**
+     * To return the thymeleaf page to be displayed
+     * @param model model
+     * @return the thymeleaf template to use
+     */
     @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("files", storageService.loadAll().map(
@@ -65,6 +75,11 @@ public class FileConvertController {
         return "upload-images";
     }
 
+    /**
+     * Serves the converted files
+     * @param filename Name of the file
+     * @return ResponseEntity
+     */
     @GetMapping("/imageFiles/{filename:.+}")
     @ResponseBody
     public ResponseEntity<Resource> serveFile (@PathVariable String filename) {
@@ -79,11 +94,18 @@ public class FileConvertController {
                 "attachment; filename=\"" + file.getFilename() + "\"").body(file);
     }
 
-
+    /**
+     * Handles the uploading of the converted file and hands the file to the image conversion service to convert
+     * @param file the image file to be converted
+     * @param format the format to convert to
+     * @param store if the image file should be stored
+     * @param redirectAttributes to redirect once the image is stored
+     * @return ResponseEntity
+     */
     @PostMapping(path = "/", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<byte[]> handleUpload(
             @RequestParam("file") MultipartFile file,
-            @RequestParam(name = "format", defaultValue = "png") String format, @RequestParam(value = "store", required = false) String store, RedirectAttributes redirectAttributes) throws IOException {
+            @RequestParam(name = "format", defaultValue = "png") String format, @RequestParam(value = "store", required = false) String store, RedirectAttributes redirectAttributes) {
 
         // checks for empty file
         if (file == null || file.isEmpty()) {
@@ -98,7 +120,12 @@ public class FileConvertController {
             return ResponseEntity.badRequest().body(("The input file format is not supported : " + originalName.substring(originalName.indexOf('.') + 1)).getBytes());
         }
 
-        byte[] imageBytes = ImageConversionService.convert(file.getBytes(), format);
+        byte[] imageBytes;
+        try {
+            imageBytes = imageConversionService.convert(file.getBytes(), format);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(("Could not convert file").getBytes());
+        }
         // if the option to store the image is selected, store the converted file
         if (!store.isEmpty()) {
                 storageService.store(imageBytes, originalName.substring(0, originalName.indexOf('.') + 1) + format);

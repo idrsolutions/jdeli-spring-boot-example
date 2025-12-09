@@ -38,6 +38,12 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
+	/**
+	 * Initialize the storage service
+	 * <p>
+	 * @param storageService FileStorageService
+	 * @return CommandLineRunner
+	 */
 	@Bean
 	CommandLineRunner init(FileStorageService storageService) {
 		return args -> {
