@@ -20,3 +20,6 @@ Found a bug, or have a suggestion / improvement? Let us know through the Issues 
 
 Got questions? You can contact us [here](https://idrsolutions.atlassian.net/servicedesk/customer/portal/8).
 
+
+
+Copyright 2026 IDRsolutions
