@@ -1,6 +1,6 @@
 # JDeli Spring boot Example
 
-This is an example project of how you can convert image files in a java web application using JDeli with Spring boot and the option of ThymeLeaf
+This is an example project of how you can convert image files in a Java web application using [JDeli](https://www.idrsolutions.com/jdeli/) with Spring boot and the option of ThymeLeaf
 
 ---
 # Getting started
